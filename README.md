@@ -11,6 +11,12 @@ npm run dev
 
 `npm run dev` starts the API on `127.0.0.1:3001` and Vite (normally at `http://127.0.0.1:5173`). Open the Vite URL printed in the terminal. Account and balance data is stored in `data/clearpath.sqlite`; this directory is not committed to Git. Set `DATABASE_PATH` to use a different persistent SQLite file.
 
+### Install and offline use
+
+Clearpath is installable from supported browsers on desktop and mobile. On iPhone or iPad, open it in Safari and use Share → Add to Home Screen; on Android or desktop, use the browser's install or add-to-home-screen option. A secure HTTPS origin is required for deployment; localhost also works for testing.
+
+The production build includes a service worker that caches only the public app shell and static assets. After an online visit completes, the app shell and single-debt calculator can work offline. Sign-in, saved debts, checklist changes, payoff comparisons based on saved debts, and external resources require a connection; changes are not queued offline. API responses and personal financial data are never added to the service-worker cache. When an update is available, the app asks before reloading so users can save unfinished work. The development server does not register the service worker; use `npm run build` followed by `npm run preview` to test the app shell offline.
+
 Run `npm test` for the payoff and account tests. Run `npm run build` to create a production build. To serve the built app and API together, set `NODE_ENV=production` and `APP_ORIGIN` to the exact public HTTPS origin (for example `https://example.com`, without a trailing slash), then run `npm start`; the server listens on `127.0.0.1:3001` (or `PORT`). Put it behind an HTTPS reverse proxy. Production cookies require HTTPS. Persist and back up the database, including SQLite's WAL files, using a SQLite-aware backup procedure, and restrict file access; balances are not encrypted at rest.
 
 ### Password recovery

@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { calculatePayoff } from './payoff.js';
 import Account from './Account.jsx';
+import PwaStatus from './PwaStatus.jsx';
 import './styles.css';
 
 const topics = [
@@ -222,6 +223,8 @@ function App() {
         </div>
       </header>
 
+      <PwaStatus />
+
       <main>
         <section className="hero">
           <div className="container hero-grid">
@@ -328,7 +331,7 @@ function App() {
         <section className="help-bar">
           <div className="container help-inner"><div className="help-icon"><CircleHelp size={22} /></div><div><strong>Not sure where to start?</strong><p>That’s okay. Start with the basics and go from there.</p></div><a href="#explore">Explore your options <ArrowRight size={16} /></a></div>
         </section>
-        <section className="privacy-section" id="privacy"><div className="container"><h2>About your information</h2><p>Account emails, debt details, balance history, and checklist entries are stored on the site operator’s server; balances are not encrypted in the database. A session cookie keeps you signed in. Passwords are stored as salted hashes, not plaintext. If configured, the email provider receives your email address to deliver recovery messages. This site also loads fonts from Google.</p><p>You can delete your debts or account in your dashboard. Backups may retain copies; ask the site operator about their retention policy. Don’t include account numbers or other sensitive identifiers in debt names or actions.</p></div></section>
+        <section className="privacy-section" id="privacy"><div className="container"><h2>About your information</h2><p>Account emails, debt details, balance history, and checklist entries are stored on the site operator’s server; balances are not encrypted in the database. A session cookie keeps you signed in. Passwords are stored as salted hashes, not plaintext. The app caches its public files for offline use, but not account or debt data. If configured, the email provider receives your email address to deliver recovery messages. This site also loads fonts from Google.</p><p>You can delete your debts or account in your dashboard. Backups may retain copies; ask the site operator about their retention policy. Don’t include account numbers or other sensitive identifiers in debt names or actions.</p></div></section>
       </main>
       <footer>
         <div className="container footer-inner"><div><Logo /><p>A little clarity for the road ahead.</p></div><div className="footer-links"><a href="#explore">Explore topics</a><a href="#calculator">Calculator</a><a href="#account">My progress</a><a href="#urgent-help">Urgent help</a><a href="#privacy">Privacy</a><a href="#resources">Resources</a><a href="#support">About us</a></div></div>

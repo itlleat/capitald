@@ -5,10 +5,15 @@ import { Checklist, PayoffComparison, ProgressSummary } from './ProgressTools.js
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
 async function request(path, options = {}) {
-  const response = await fetch(`/api${path}`, {
-    ...options,
-    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-  });
+  let response;
+  try {
+    response = await fetch(`/api${path}`, {
+      ...options,
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+    });
+  } catch (error) {
+    throw new Error('Unable to reach the server. Check your connection and try again.', { cause: error });
+  }
   if (!response.ok) {
     const data = await response.json().catch(() => null);
     const error = new Error(data?.error || `Request failed (${response.status}). Please try again.`);
