@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { calculatePayoff } from './payoff.js';
+import Account from './Account.jsx';
 import './styles.css';
 
 const topics = [
@@ -210,6 +211,7 @@ function App() {
             <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a>
             <a href="#explore" onClick={() => setMenuOpen(false)}>Explore topics</a>
             <a href="#calculator" onClick={() => setMenuOpen(false)}>Calculator</a>
+            <a href="#account" onClick={() => setMenuOpen(false)}>My progress</a>
             <a href="#resources" onClick={() => setMenuOpen(false)}>Resources</a>
             <a href="#support" onClick={() => setMenuOpen(false)}>About us</a>
           </nav>
@@ -268,6 +270,21 @@ function App() {
 
         <PayoffCalculator />
 
+        <Account />
+
+        <section className="section urgent-section" id="urgent-help">
+          <div className="container">
+            <div className="section-heading"><div><div className="eyebrow muted-eyebrow"><span>✳</span> WHEN SOMETHING FEELS URGENT</div><h2>You have <em>options.</em></h2></div><p>You don’t have to figure it out alone. Start with the situation that sounds closest to yours.</p></div>
+            <div className="urgent-grid">
+              <article><span>01</span><h3>Can’t make a payment?</h3><p>Contact your creditor as soon as you can. Explain what you can afford and ask about available hardship options. You don’t have to be behind to ask.</p><a href="https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-i-cant-pay-my-credit-card-bills-en-1697/" target="_blank" rel="noreferrer">What to ask your card company <ArrowUpRight size={15} /></a></article>
+              <article><span>02</span><h3>A collector contacted you?</h3><p>Ask for information about the debt and verify the collector before sharing sensitive information. Keep copies of communications and note any deadlines.</p><a href="https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-when-a-debt-collector-contacts-me-en-1695/" target="_blank" rel="noreferrer">Understand your rights <ArrowUpRight size={15} /></a></article>
+              <article><span>03</span><h3>Received court papers?</h3><p>Read the papers carefully and respond by the deadline. Consider contacting a lawyer or legal aid; responding does not mean you agree you owe the debt.</p><a href="https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-im-sued-by-a-debt-collector-or-creditor-en-334/" target="_blank" rel="noreferrer">Learn what to do next <ArrowUpRight size={15} /></a></article>
+              <article><span>04</span><h3>Need someone to talk to?</h3><p>A nonprofit credit counselor can help you review your budget and options. Ask about fees and services before you agree to a plan.</p><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-credit-counseling-en-1451/" target="_blank" rel="noreferrer">Find credit counseling guidance <ArrowUpRight size={15} /></a></article>
+            </div>
+            <p className="urgent-note">Information from the Consumer Financial Protection Bureau. This is general education, not legal or financial advice.</p>
+          </div>
+        </section>
+
         <section className="section resources-section" id="resources">
           <div className="container">
             <div className="section-heading resources-heading">
@@ -311,9 +328,10 @@ function App() {
         <section className="help-bar">
           <div className="container help-inner"><div className="help-icon"><CircleHelp size={22} /></div><div><strong>Not sure where to start?</strong><p>That’s okay. Start with the basics and go from there.</p></div><a href="#explore">Explore your options <ArrowRight size={16} /></a></div>
         </section>
+        <section className="privacy-section" id="privacy"><div className="container"><h2>About your information</h2><p>Account emails, debt details, balance history, and checklist entries are stored on the site operator’s server; balances are not encrypted in the database. A session cookie keeps you signed in. Passwords are stored as salted hashes, not plaintext. If configured, the email provider receives your email address to deliver recovery messages. This site also loads fonts from Google.</p><p>You can delete your debts or account in your dashboard. Backups may retain copies; ask the site operator about their retention policy. Don’t include account numbers or other sensitive identifiers in debt names or actions.</p></div></section>
       </main>
       <footer>
-        <div className="container footer-inner"><div><Logo /><p>A little clarity for the road ahead.</p></div><div className="footer-links"><a href="#explore">Explore topics</a><a href="#calculator">Calculator</a><a href="#resources">Resources</a><a href="#support">About us</a></div></div>
+        <div className="container footer-inner"><div><Logo /><p>A little clarity for the road ahead.</p></div><div className="footer-links"><a href="#explore">Explore topics</a><a href="#calculator">Calculator</a><a href="#account">My progress</a><a href="#urgent-help">Urgent help</a><a href="#privacy">Privacy</a><a href="#resources">Resources</a><a href="#support">About us</a></div></div>
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} Clearpath. Made for moving forward.</span><span>Educational information only; not financial or legal advice.</span></div>
       </footer>
     </>

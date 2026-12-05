@@ -4,17 +4,24 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "concurrently -k -n server,web \"npm:server\" \"vite\"",
+    "server": "node server/index.js",
+    "start": "node server/index.js",
     "build": "vite build",
     "test": "node --test",
     "preview": "vite preview"
   },
   "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
     "lucide-react": "^0.468.0",
+    "nodemailer": "^10.6.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "concurrently": "^9.1.2",
     "vite": "^6.4.6"
   }
 }
